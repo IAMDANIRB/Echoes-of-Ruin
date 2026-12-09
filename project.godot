@@ -18,7 +18,9 @@ config/icon="uid://cvslt0htvmuds"
 [autoload]
 
 GlobalSignals="*uid://qjq3mfklnwvc"
+Music="*uid://dmexam5hq5wbn"
 PlayerData="*uid://c42b0lnxf5opr"
+Transition="*uid://crdt73k3w1f1n"
 
 [display]
 

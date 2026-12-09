@@ -66,6 +66,7 @@ func _damage_flash():
 
 func die ():
 	is_dead = true
+	Music.stop()
 	get_tree().change_scene_to_file.call_deferred("res://Scenes/menu.tscn")
 
 func heal(amount: int):

@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://bu5iiwgowsr50" path="res://Sprites/Items/minimap_room.tres" id="11_hwvp3"]
 [ext_resource type="Script" uid="uid://catkba3odanvy" path="res://Scripts/player_health_ui.gd" id="11_k2mw1"]
 [ext_resource type="Texture2D" uid="uid://cbm17r6wgxe0" path="res://Sprites/Items/heart_full.tres" id="12_tjl6l"]
-[ext_resource type="AudioStream" uid="uid://c40mknuo4b272" path="res://Audio/04 - Silent Forest.wav" id="16_31phq"]
 [ext_resource type="PackedScene" uid="uid://dg36p5nji1n07" path="res://Scenes/pause_menu.tscn" id="16_3628d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
@@ -405,11 +404,6 @@ texture = ExtResource("11_hwvp3")
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("11_hwvp3")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1863940945]
-stream = ExtResource("16_31phq")
-volume_db = -20.0
-autoplay = true
 
 [node name="PauseMenu" parent="." unique_id=721212090 instance=ExtResource("16_3628d")]
 

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dmexam5hq5wbn"]
+
+[ext_resource type="AudioStream" uid="uid://c40mknuo4b272" path="res://Audio/04 - Silent Forest.wav" id="1_fbmny"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=1461592737]
+stream = ExtResource("1_fbmny")
+volume_db = -13.425

@@ -19,5 +19,6 @@ func _on_defeat_enemy(enemy : Enemy):
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("Player"):
 		return
+	set_deferred("monitoring", false)
 	body.save_stats()
-	get_tree().reload_current_scene.call_deferred()
+	Transition.reload_scene()
