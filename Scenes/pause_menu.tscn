@@ -3,6 +3,47 @@
 [ext_resource type="Script" uid="uid://d3n2j8ikovkht" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
 [ext_resource type="FontFile" uid="uid://b135rj6rn85ke" path="res://Sprites/Resources/Poppins-Black.ttf" id="2_6pfc5"]
 
+[sub_resource type="Theme" id="Theme_1och7"]
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0w1u"]
+bg_color = Color(0.23921569, 0.1882353, 0.2784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmyb1"]
+bg_color = Color(0.23921569, 0.1882353, 0.2784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.83137256, 0.65882355, 0.30980393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myy0f"]
+bg_color = Color(0.16862746, 0.13333334, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5411765, 0.42745098, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8tnp"]
+bg_color = Color(0.105882354, 0.08235294, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.83137256, 0.65882355, 0.30980393, 1)
+
+[sub_resource type="Theme" id="Theme_bpi0q"]
+Button/styles/focus = SubResource("StyleBoxFlat_k0w1u")
+Button/styles/hover = SubResource("StyleBoxFlat_vmyb1")
+Button/styles/normal = SubResource("StyleBoxFlat_myy0f")
+Button/styles/pressed = SubResource("StyleBoxFlat_u8tnp")
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=721212090]
 process_mode = 3
 visible = false
@@ -12,6 +53,7 @@ script = ExtResource("1_emv3i")
 modulate = Color(0, 0, 0, 0.60784316)
 offset_right = 1152.0
 offset_bottom = 648.0
+theme = SubResource("Theme_1och7")
 
 [node name="Button" type="Button" parent="." unique_id=1673170222]
 anchors_preset = 8
@@ -25,8 +67,9 @@ offset_right = 145.0
 offset_bottom = 45.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_bpi0q")
 theme_override_fonts/font = ExtResource("2_6pfc5")
-theme_override_font_sizes/font_size = 60
+theme_override_font_sizes/font_size = 40
 text = "Reanudar"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

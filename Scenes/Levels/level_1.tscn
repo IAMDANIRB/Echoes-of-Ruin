@@ -17,10 +17,22 @@
 [ext_resource type="Texture2D" uid="uid://cbm17r6wgxe0" path="res://Sprites/Items/heart_full.tres" id="12_tjl6l"]
 [ext_resource type="AudioStream" uid="uid://c40mknuo4b272" path="res://Audio/04 - Silent Forest.wav" id="16_31phq"]
 [ext_resource type="PackedScene" uid="uid://dg36p5nji1n07" path="res://Scenes/pause_menu.tscn" id="16_3628d"]
-[ext_resource type="Script" uid="uid://ltq1f4bk86pw" path="res://Scripts/victory_checker.gd" id="17_irw6p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.056291588, 0.056291603, 0.056291595, 1)
+
+[sub_resource type="GDScript" id="GDScript_irw6p"]
+script/source = "extends Node
+
+func _ready ():
+	GlobalSignals.OnDefeatEnemy.connect(_on_enemy_defeated)
+
+func _on_enemy_defeated (defeated : Enemy):
+	for e in get_tree().get_nodes_in_group(\"Enemies\"):
+		if e != defeated and not e.is_queued_for_deletion():
+			return
+	get_tree().change_scene_to_file.call_deferred(\"res://Scenes/victory.tscn\")
+"
 
 [node name="Main" type="Node2D" unique_id=1710429754]
 
@@ -402,4 +414,4 @@ autoplay = true
 [node name="PauseMenu" parent="." unique_id=721212090 instance=ExtResource("16_3628d")]
 
 [node name="Node" type="Node" parent="." unique_id=1424511559]
-script = ExtResource("17_irw6p")
+script = SubResource("GDScript_irw6p")
