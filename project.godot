@@ -18,6 +18,7 @@ config/icon="uid://cvslt0htvmuds"
 [autoload]
 
 GlobalSignals="*uid://qjq3mfklnwvc"
+PlayerData="*uid://c42b0lnxf5opr"
 
 [display]
 

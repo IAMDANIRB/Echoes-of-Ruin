@@ -15,6 +15,10 @@ var projectile_scene : PackedScene = preload("res://Scenes/Projectiles/projectil
 @onready var muzzle : Node2D = $Weapon/Muzzle
 
 func _ready():
+	cur_hp = PlayerData.cur_hp
+	max_hp = PlayerData.max_hp
+	move_speed = PlayerData.move_speed
+	shoot_rate = PlayerData.shoot_rate
 	GlobalSignals.OnPlayerUpdateHealth.emit.call_deferred(cur_hp, max_hp)
 
 func _physics_process(delta):
@@ -70,3 +74,9 @@ func heal(amount: int):
 		cur_hp = max_hp
 	
 	GlobalSignals.OnPlayerUpdateHealth.emit(cur_hp, max_hp)
+	
+func save_stats():
+	PlayerData.cur_hp = cur_hp
+	PlayerData.max_hp = max_hp
+	PlayerData.move_speed = move_speed
+	PlayerData.shoot_rate = shoot_rate
