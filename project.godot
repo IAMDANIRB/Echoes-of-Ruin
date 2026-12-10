@@ -23,11 +23,13 @@ buses/default_bus_layout="uid://d02u4djelven"
 
 GlobalSignals="*uid://qjq3mfklnwvc"
 Settings="*uid://c853rjitqx6yb"
-Opciones="*uid://dsaypmn5vynab"
 Music="*uid://dmexam5hq5wbn"
 PlayerData="*uid://c42b0lnxf5opr"
 Transition="*uid://crdt73k3w1f1n"
 GameOver="*uid://ddx25eqnscqrp"
+Opciones="*uid://dsaypmn5vynab"
+BuffSelect="*uid://de5itao5b1djy"
+Victoria="*uid://doorigj2bqq03"
 
 [display]
 

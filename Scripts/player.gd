@@ -97,3 +97,4 @@ func save_stats():
 	PlayerData.max_hp = max_hp
 	PlayerData.move_speed = move_speed
 	PlayerData.shoot_rate = shoot_rate
+	

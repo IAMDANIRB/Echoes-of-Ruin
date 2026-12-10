@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bs7s60hln8y8t"]
+
+[ext_resource type="PackedScene" uid="uid://cgnj1q752bwv0" path="res://Scenes/Rooms/room_template.tscn" id="1_7f17w"]
+[ext_resource type="PackedScene" uid="uid://bg1g3o42l55hv" path="res://Scenes/Enemies/enemy_boss3.tscn" id="2_7f17w"]
+[ext_resource type="PackedScene" uid="uid://cekaypdnyxep1" path="res://Scenes/Enemies/enemy3.tscn" id="3_rjl6o"]
+[ext_resource type="Script" uid="uid://ctsmukgola1n" path="res://Scripts/next_level_portal.gd" id="4_aiuag"]
+[ext_resource type="Texture2D" uid="uid://dkxvn0jpc7g2u" path="res://Sprites/Tiles.png" id="5_1gpqx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 4.0
+
+[node name="Room_Template" unique_id=296701150 instance=ExtResource("1_7f17w")]
+
+[node name="Enemy" parent="." index="9" unique_id=1784446704 instance=ExtResource("2_7f17w")]
+position = Vector2(0, -1)
+
+[node name="Enemy2" parent="." index="10" unique_id=1623023564 instance=ExtResource("3_rjl6o")]
+position = Vector2(-37, 42)
+
+[node name="Enemy3" parent="." index="11" unique_id=519898314 instance=ExtResource("3_rjl6o")]
+position = Vector2(41, -42)
+
+[node name="NextLevelPortal" type="Area2D" parent="." index="12" unique_id=839409516 node_paths=PackedStringArray("boss")]
+collision_mask = 3
+script = ExtResource("4_aiuag")
+boss = NodePath("../Enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="NextLevelPortal" index="0" unique_id=702141461]
+modulate = Color(0.6449644, 0.38881013, 1.1755697, 1)
+texture = ExtResource("5_1gpqx")
+region_enabled = true
+region_rect = Rect2(21, 21, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NextLevelPortal" index="1" unique_id=20974323]
+shape = SubResource("CircleShape2D_yf5fn")
+
+[connection signal="body_entered" from="NextLevelPortal" to="NextLevelPortal" method="_on_body_entered"]

@@ -20,7 +20,16 @@ var room_scene : PackedScene = preload("res://Scenes/Rooms/room_template.tscn")
 
 @export var player : CharacterBody2D
 
+@export_group("Nivel 2")
+@export var room_scenes_nivel2 : Array[PackedScene]
+@export var boss_room_nivel2 : PackedScene
+
+@export_group("Nivel 3")
+@export var room_scenes_nivel3 : Array[PackedScene]
+@export var boss_room_nivel3 : PackedScene
+
 func _ready():
+	_elegir_salas_por_nivel()
 	_generate()
 	
 	for x in range(map_size):
@@ -137,3 +146,16 @@ func _get_map (x : int, y : int) -> bool:
 
 func _set_map (x : int, y : int, value : bool):
 	map[x + y * map_size] = value
+
+func _elegir_salas_por_nivel():
+	match PlayerData.nivel:
+		2:
+			if not room_scenes_nivel2.is_empty():
+				room_scenes = room_scenes_nivel2
+			if boss_room_nivel2:
+				boss_room = boss_room_nivel2
+		3:
+			if not room_scenes_nivel3.is_empty():
+				room_scenes = room_scenes_nivel3
+			if boss_room_nivel3:
+				boss_room = boss_room_nivel3

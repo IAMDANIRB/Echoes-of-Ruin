@@ -11,7 +11,11 @@ func _on_body_entered(body):
 		return
 
 	if body.has_method("take_damage"):
-		body.take_damage(1)
+		var dano := 1
+		# solo los disparos del jugador reciben el bonus
+		if owner_character and owner_character.is_in_group("Player"):
+			dano += PlayerData.damage_bonus
+		body.take_damage(dano)
 
 	queue_free()
 

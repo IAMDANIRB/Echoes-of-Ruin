@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://doorigj2bqq03"]
+
+[ext_resource type="Script" uid="uid://bf5hb4h8fof2g" path="res://Scripts/victoria.gd" id="1_3b1js"]
+[ext_resource type="FontFile" uid="uid://b135rj6rn85ke" path="res://Sprites/Resources/Poppins-Black.ttf" id="2_4xwow"]
+
+[node name="Victoria" type="CanvasLayer" unique_id=1538391951]
+process_mode = 3
+layer = 10
+script = ExtResource("1_3b1js")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1405679239]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4117647)
+
+[node name="Contenido" type="VBoxContainer" parent="." unique_id=1032344639]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -31.0
+offset_right = 20.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Titulo" type="Label" parent="Contenido" unique_id=1084788455]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4xwow")
+theme_override_font_sizes/font_size = 48
+text = "¡VICTORIA!"
+
+[node name="Subtitulo" type="Label" parent="Contenido" unique_id=1089271733]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_4xwow")
+theme_override_font_sizes/font_size = 20
+text = "Has escapado de las ruinas"
+
+[node name="Menu" type="Button" parent="Contenido" unique_id=978635177]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4xwow")
+text = "Volver al menú"
