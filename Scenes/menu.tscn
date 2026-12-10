@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://dc7butk0fnxnf" path="res://Sprites/Resources/menu_theme.tres" id="1_j7r1e"]
 [ext_resource type="PackedScene" uid="uid://cebxfq7cecmbu" path="res://Scenes/play_button.tscn" id="2_8inha"]
 [ext_resource type="Script" uid="uid://bp216ovwwhufj" path="res://Scripts/play_button.gd" id="3_n2mnh"]
+[ext_resource type="Script" uid="uid://c41hkut4413tu" path="res://Scripts/options_button.gd" id="4_jsrd8"]
 [ext_resource type="Script" uid="uid://tekhphergqtx" path="res://Scripts/quit_button.gd" id="4_x5f3s"]
 [ext_resource type="AudioStream" uid="uid://d4a64j3m6u7jx" path="res://Audio/16 - The Calm Before The Storm.wav" id="5_wwsa2"]
 
@@ -46,6 +47,13 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("3_n2mnh")
 
+[node name="Opciones" parent="PanelContainer/VBoxContainer" unique_id=1959064046 instance=ExtResource("2_8inha")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Opciones"
+script = ExtResource("4_jsrd8")
+
 [node name="QuitButton" parent="PanelContainer/VBoxContainer" unique_id=940558407 instance=ExtResource("2_8inha")]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -57,6 +65,8 @@ script = ExtResource("4_x5f3s")
 stream = ExtResource("5_wwsa2")
 volume_db = -20.0
 autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="PanelContainer/VBoxContainer/PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Opciones" to="PanelContainer/VBoxContainer/Opciones" method="_on_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="PanelContainer/VBoxContainer/QuitButton" method="_on_pressed"]

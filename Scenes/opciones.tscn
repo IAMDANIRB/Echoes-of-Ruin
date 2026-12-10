@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dsaypmn5vynab"]
+
+[ext_resource type="Script" uid="uid://d0y3e3luphiy6" path="res://Scripts/opciones.gd" id="1_o14iw"]
+[ext_resource type="FontFile" uid="uid://b135rj6rn85ke" path="res://Sprites/Resources/Poppins-Black.ttf" id="2_3hjeq"]
+
+[node name="Opciones" type="CanvasLayer" unique_id=712221668]
+process_mode = 3
+layer = 20
+script = ExtResource("1_o14iw")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1524119547]
+modulate = Color(0, 0, 0, 0.25490198)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=233130080]
+custom_minimum_size = Vector2(420, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -72.5
+offset_right = 22.0
+offset_bottom = 72.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=2138530367]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Panel/VBox" unique_id=676437193]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_3hjeq")
+text = "OPCIONES"
+
+[node name="Musica" type="HBoxContainer" parent="Panel/VBox" unique_id=308648532]
+layout_mode = 2
+
+[node name="Etiqueta" type="Label" parent="Panel/VBox/Musica" unique_id=1858279701]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_3hjeq")
+text = "Música"
+
+[node name="Slider" type="HSlider" parent="Panel/VBox/Musica" unique_id=2013242646]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="Efectos" type="HBoxContainer" parent="Panel/VBox" unique_id=1381908019]
+layout_mode = 2
+
+[node name="Etiqueta" type="Label" parent="Panel/VBox/Efectos" unique_id=2128599991]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_3hjeq")
+text = "Efectos"
+
+[node name="Slider" type="HSlider" parent="Panel/VBox/Efectos" unique_id=463207275]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="PantallaCompleta" type="CheckButton" parent="Panel/VBox" unique_id=275023433]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_3hjeq")
+text = "Pantalla Completa"
+
+[node name="CRT" type="CheckButton" parent="Panel/VBox" unique_id=1446039842]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_3hjeq")
+text = "Efecto CRT"
+
+[node name="Volver" type="Button" parent="Panel/VBox" unique_id=245567049]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_3hjeq")
+text = "Volver"

@@ -22,11 +22,15 @@ func _ready():
 	GlobalSignals.OnPlayerUpdateHealth.emit.call_deferred(cur_hp, max_hp)
 
 func _physics_process(delta):
+	if is_dead:
+		return
 	var move_input : Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = move_input * move_speed
 	move_and_slide()
 
 func _process(delta):
+	if is_dead:
+		return
 	var mouse_pos : Vector2 = get_global_mouse_position()
 	var mouse_dir : Vector2 = (mouse_pos - global_position).normalized()
 	weapon_origin.rotation_degrees = rad_to_deg(mouse_dir.angle()) + 90
@@ -65,9 +69,21 @@ func _damage_flash():
 	visible = true
 
 func die ():
+	if is_dead:
+		return
 	is_dead = true
+	visible = true                    # por si justo estaba en el parpadeo del daño
+	velocity = Vector2.ZERO
+	weapon_origin.visible = false
 	Music.stop()
-	get_tree().change_scene_to_file.call_deferred("res://Scenes/menu.tscn")
+
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(sprite, "modulate", Color(1, 0.2, 0.2, 0.0), 0.9)   # rojo y se desvanece
+	tween.tween_property(sprite, "rotation", PI, 0.9)                        # da media vuelta
+	tween.tween_property(sprite, "scale", sprite.scale * 0.2, 0.9)           # se encoge
+
+	await tween.finished
+	GlobalSignals.OnPlayerDied.emit()
 
 func heal(amount: int):
 	cur_hp += amount

@@ -42,9 +42,12 @@ position = Vector2(0, -12)
 
 [node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=325327182]
 stream = ExtResource("4_vgqql")
+bus = &"SFX"
 
 [node name="DamageSound" type="AudioStreamPlayer2D" parent="." unique_id=1940220906]
 stream = ExtResource("5_fkybt")
+bus = &"SFX"
 
 [node name="ItemSound" type="AudioStreamPlayer2D" parent="." unique_id=569460125]
 stream = ExtResource("6_x3wgy")
+bus = &"SFX"

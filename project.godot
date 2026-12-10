@@ -15,12 +15,19 @@ run/main_scene="uid://dfehx84au2u6v"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://cvslt0htvmuds"
 
+[audio]
+
+buses/default_bus_layout="uid://d02u4djelven"
+
 [autoload]
 
 GlobalSignals="*uid://qjq3mfklnwvc"
+Settings="*uid://c853rjitqx6yb"
+Opciones="*uid://dsaypmn5vynab"
 Music="*uid://dmexam5hq5wbn"
 PlayerData="*uid://c42b0lnxf5opr"
 Transition="*uid://crdt73k3w1f1n"
+GameOver="*uid://ddx25eqnscqrp"
 
 [display]
 

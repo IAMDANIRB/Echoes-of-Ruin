@@ -19,3 +19,6 @@ region_rect = Rect2(91, 150, 29, 19)
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=2128456421]
 shape = SubResource("CircleShape2D_6tmfs")
+
+[node name="DamageSound" parent="." index="2" unique_id=1071905655]
+bus = &"SFX"
