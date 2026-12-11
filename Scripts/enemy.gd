@@ -19,10 +19,13 @@ var player : CharacterBody2D
 var player_direction : Vector2
 var player_distance : float
 
+var flash_mat : ShaderMaterial
+
 func _ready ():
 	add_to_group("Enemies")
 	player = get_tree().get_first_node_in_group("Player")
 	GlobalSignals.OnPlayerEnterRoom.connect(_on_player_enter_room)
+	_setup_flash()
 
 func initialize (in_room : Room):
 	is_active = false
@@ -63,11 +66,23 @@ func take_damage (amount : int):
 	if cur_hp <= 0:
 		die()
 
-func _damage_flash():
-	visible = false
-	await get_tree().create_timer(0.07).timeout
-	visible = true
+func _setup_flash():
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+uniform float flash : hint_range(0.0, 1.0) = 0.0;
+void fragment() {
+	COLOR.rgb = mix(COLOR.rgb, vec3(1.0), flash);
+}
+"""
+	flash_mat = ShaderMaterial.new()
+	flash_mat.shader = shader
+	sprite.material = flash_mat
 
+func _damage_flash():
+	flash_mat.set_shader_parameter("flash", 1.0)
+	var t = create_tween()
+	t.tween_property(flash_mat, "shader_parameter/flash", 0.0, 0.12)
 
 func die ():
 	GlobalSignals.OnDefeatEnemy.emit(self)

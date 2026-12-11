@@ -18,8 +18,33 @@ enum Direction
 
 var enemies_in_room : int
 
+const COLOR_PARED := {
+	1: Color(1.0, 1.0, 1.0),     # original
+	2: Color(0.6, 0.8, 1.0),     # azul frío
+	3: Color(1.0, 0.55, 0.5),    # rojizo
+}
+
+const COLOR_PUERTA := {
+	1: Color(1.0, 1.0, 1.0),
+	2: Color(0.4, 1.0, 0.9),     # turquesa
+	3: Color(1.0, 0.85, 0.3),    # dorado
+}
+
+func _colorear_segun_nivel():
+	var c_pared : Color = COLOR_PARED.get(PlayerData.nivel, Color.WHITE)
+	var c_puerta : Color = COLOR_PUERTA.get(PlayerData.nivel, Color.WHITE)
+
+	var base := get_node_or_null("Base")
+	if base:
+		base.modulate = c_pared
+
+	for e in [entrance_north, entrance_south, entrance_east, entrance_west]:
+		e.barrier.modulate = c_pared   # el muro que tapa las salidas sin sala
+		e.door.modulate = c_puerta
+
 func _ready ():
 	GlobalSignals.OnDefeatEnemy.connect(_on_enemy_defeated)
+	_colorear_segun_nivel()
 	
 	for child in get_children():
 		if child is Enemy:

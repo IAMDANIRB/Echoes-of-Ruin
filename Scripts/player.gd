@@ -56,6 +56,7 @@ func take_damage (amount : int):
 	if is_dead:
 		return
 	cur_hp -= amount
+	_shake()
 	_damage_flash()
 	GlobalSignals.OnPlayerUpdateHealth.emit(cur_hp, max_hp)
 	$DamageSound.play()
@@ -67,6 +68,15 @@ func _damage_flash():
 	visible = false
 	await get_tree().create_timer(0.07).timeout
 	visible = true
+
+func _shake(strength : float = 3.0):
+	var cam = get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	var t = create_tween()
+	for i in 4:
+		t.tween_property(cam, "offset", Vector2(randf_range(-strength, strength), randf_range(-strength, strength)), 0.04)
+	t.tween_property(cam, "offset", Vector2.ZERO, 0.04)
 
 func die ():
 	if is_dead:
