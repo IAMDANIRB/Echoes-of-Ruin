@@ -28,3 +28,17 @@ func aplicar_buff(tipo: String):
 
 func es_ultimo_nivel() -> bool:
 	return nivel >= NIVEL_FINAL
+
+# Escalado de la dificultad de los enemigos según el nivel
+const ESCALA_VIDA := 0.4        # +40 % de vida por nivel
+const ESCALA_VELOCIDAD := 0.15  # +15 % de velocidad por nivel
+
+func mult_vida() -> float:
+	return 1.0 + ESCALA_VIDA * (nivel - 1)
+
+func mult_velocidad() -> float:
+	return 1.0 + ESCALA_VELOCIDAD * (nivel - 1)
+
+func bonus_dano() -> int:
+	# nivel 1 y 2: +0, nivel 3: +1
+	return floori((nivel - 1) / 2.0)

@@ -26,10 +26,17 @@ func _ready ():
 	player = get_tree().get_first_node_in_group("Player")
 	GlobalSignals.OnPlayerEnterRoom.connect(_on_player_enter_room)
 	_setup_flash()
+	_aplicar_dificultad()
 
 func initialize (in_room : Room):
 	is_active = false
 	room = in_room
+
+func _aplicar_dificultad ():
+	max_hp = roundi(max_hp * PlayerData.mult_vida())
+	cur_hp = max_hp
+	move_speed *= PlayerData.mult_velocidad()
+	attack_damage += PlayerData.bonus_dano()
 
 func _on_player_enter_room (player_room : Room):
 	is_active = player_room == room
